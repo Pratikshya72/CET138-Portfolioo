@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 5 | JavaScript Logic</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --js-yellow: #f7df1e;
+            --dark: #0f172a;
+            --code-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark);
+            padding-top: 100px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        /* Syntax Highlighting for JS */
+        .code-display {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            height: 100%;
+            overflow-x: auto;
+        }
+
+        .js-kw { color: #f472b6; } /* Keywords: const, let, function */
+        .js-fn { color: #38bdf8; } /* Functions */
+        .js-str { color: #fbbf24; } /* Strings */
+        .js-num { color: #a78bfa; } /* Numbers */
+        .js-com { color: #94a3b8; font-style: italic; } /* Comments */
+
+        .live-preview-container {
+            border: 2px dashed #e2e8f0;
+            padding: 30px;
+            border-radius: 15px;
+            background: #fff;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .explanation-badge {
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        #counter-val {
+            font-size: 4rem;
+            font-weight: 800;
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed-top">
+        <div class="container">
+            <a href="index.html" class="btn btn-outline-dark btn-sm rounded-pill">
+                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+            </a>
+            <span class="fw-bold text-primary"><i class="bi bi-lightning-fill me-2"></i>JavaScript Engine</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Section 5: JavaScript</h1>
+            <p class="text-secondary lead">Programming the behavior and logic of the modern web.</p>
+        </div>
+
+        <!-- 1. Theoretical Explanation -->
+        <section class="content-card mb-5">
+            <h3 class="fw-bold mb-3">The Brain of the Application</h3>
+            <p class="text-secondary">
+                JavaScript is a high-level, interpreted programming language that enables interactive web pages. While HTML and CSS provide the structure and style, JavaScript provides the <strong>Logic</strong>. It allows us to process data, handle user events, and update the Document Object Model (DOM) dynamically without requiring a page reload.
+            </p>
+        </section>
+
+        <!-- 2. The Demonstration: Code vs. Result -->
+        <div class="row g-4">
+            <!-- Left: The Code -->
+            <div class="col-lg-6">
+                <div class="explanation-badge">JavaScript Logic</div>
+                <div class="code-display shadow-sm">
+<pre class="mb-0"><code><span class="js-com">// 1. Select DOM Elements</span>
+<span class="js-kw">const</span> display = <span class="js-fn">document.getElementById</span>(<span class="js-str">'val'</span>);
+
+<span class="js-com">// 2. State Management</span>
+<span class="js-kw">let</span> count = <span class="js-num">0</span>;
+
+<span class="js-com">// 3. Logical Function</span>
+<span class="js-kw">function</span> <span class="js-fn">updateCounter</span>(change) {
+    count += change;
+    
+    <span class="js-com">// Update the UI</span>
+    display.innerText = count;
+    
+    <span class="js-com">// Conditional Styling</span>
+    <span class="js-kw">if</span> (count > <span class="js-num">0</span>) display.style.color = <span class="js-str">'green'</span>;
+    <span class="js-kw">else if</span> (count < <span class="js-num">0</span>) display.style.color = <span class="js-str">'red'</span>;
+    <span class="js-kw">else</span> display.style.color = <span class="js-str">'black'</span>;
+}
+
+<span class="js-com">// 4. Event Handling</span>
+btn.addEventListener(<span class="js-str">'click'</span>, () => <span class="js-fn">updateCounter</span>(<span class="js-num">1</span>));</code></pre>
+                </div>
+            </div>
+
+            <!-- Right: The Visual Result -->
+            <div class="col-lg-6">
+                <div class="explanation-badge">Live Interactive App</div>
+                <div class="live-preview-container shadow-sm text-center">
+                    <p class="small text-muted text-uppercase fw-bold">Interactive Counter</p>
+                    <div id="counter-val" class="mb-4">0</div>
+                    
+                    <div class="d-flex justify-content-center gap-2 mb-5">
+                        <button class="btn btn-outline-danger px-4" id="decBtn">- Decrease</button>
+                        <button class="btn btn-dark px-4" id="resetBtn">Reset</button>
+                        <button class="btn btn-primary px-4" id="incBtn">+ Increase</button>
+                    </div>
+
+                    <hr>
+
+                    <p class="small text-muted text-uppercase fw-bold mt-2">Dynamic Data Binding</p>
+                    <input type="text" id="userInput" class="form-control rounded-pill text-center mx-auto mb-2" style="max-width: 300px;" placeholder="Type something...">
+                    <p class="small text-primary mb-0" id="echoText">Output will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Technical Explanation (Marking Grid Requirement) -->
+        <section class="content-card mt-5 bg-dark text-white">
+            <h4 class="fw-bold mb-4 text-primary">Technical Breakdown</h4>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <p class="small"><span class="text-primary fw-bold">1. DOM Selection:</span> I used <code>document.getElementById()</code> to capture HTML elements. This creates a reference in JavaScript memory, allowing us to change properties like <code>innerText</code> and <code>style</code> in real-time.</p>
+                </div>
+                <div class="col-md-6">
+                    <p class="small"><span class="text-primary fw-bold">2. Event Listeners:</span> Instead of inline <code>onclick</code> attributes, I used <code>addEventListener()</code>. This is a best practice that separates HTML structure from JavaScript behavior, making the code cleaner and more maintainable.</p>
+                </div>
+                <div class="col-md-6">
+                    <p class="small"><span class="text-primary fw-bold">3. State & Logic:</span> The variable <code>count</code> acts as the "Source of Truth" (State). The logic uses math and conditionals (if/else) to determine how the UI should react to changes in that state.</p>
+                </div>
+                <div class="col-md-6">
+                    <p class="small"><span class="text-primary fw-bold">4. Dynamic Feedback:</span> The text input demo shows "Event-driven programming." By listening for the <code>input</code> event, we can update the UI character-by-character as the user types.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5 text-center text-muted">
+        <p class="small">&copy; 2024 CET138 Engineering Portfolio</p>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // DOM Elements
+        const counterDisplay = document.getElementById('counter-val');
+        const incBtn = document.getElementById('incBtn');
+        const decBtn = document.getElementById('decBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const userInput = document.getElementById('userInput');
+        const echoText = document.getElementById('echoText');
+
+        let count = 0;
+
+        // Counter Logic
+        function updateUI() {
+            counterDisplay.innerText = count;
+            if (count > 0) counterDisplay.style.color = "#22c55e"; // Green
+            else if (count < 0) counterDisplay.style.color = "#ef4444"; // Red
+            else counterDisplay.style.color = "#0f172a"; // Dark
+        }
+
+        incBtn.addEventListener('click', () => {
+            count++;
+            updateUI();
+        });
+
+        decBtn.addEventListener('click', () => {
+            count--;
+            updateUI();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            updateUI();
+        });
+
+        // Input Logic
+        userInput.addEventListener('input', (e) => {
+            const text = e.target.value;
+            echoText.innerText = text ? `You typed: ${text}` : "Output will appear here...";
+        });
+    </script>
+</body>
+</html>
